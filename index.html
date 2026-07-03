@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas del Cuerpo Humano Detallado</title>
+    <style>
+        /* PLUS: Comportamiento de scroll suave para una navegación premium */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.7; 
+            margin: 0; 
+            padding: 30px 20px; 
+            background: linear-gradient(135deg, #f4f7f6 0%, #e9eff5 100%); 
+            background-attachment: fixed;
+            color: #2c3e50; 
+        }
+        
+        header { 
+            position: relative;
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.85) 0%, rgba(52, 152, 219, 0.85) 100%), 
+                        url('https://images.unsplash.com/photo-1530026405186-ed1ea0ac7a63?auto=format&fit=crop&w=1200&q=80') no-repeat center center;
+            background-size: cover;
+            color: white; 
+            padding: 60px 20px; 
+            text-align: center; 
+            border-radius: 16px; 
+            margin-bottom: 30px; 
+            box-shadow: 0 10px 30px rgba(44, 62, 80, 0.15);
+        }
+        h1 { margin: 0; font-size: 3.2em; font-weight: 800; text-shadow: 2px 2px 8px rgba(0,0,0,0.3); letter-spacing: -0.5px; }
+        header p { margin: 12px 0 0 0; font-size: 1.3em; opacity: 0.95; text-shadow: 1px 1px 4px rgba(0,0,0,0.2); font-weight: 300; }
+        
+        nav { 
+            background: rgba(255, 255, 255, 0.9); 
+            backdrop-filter: blur(10px); /* PLUS: Efecto vidrio esmerilado moderno */
+            padding: 25px; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04); 
+            margin-bottom: 50px; 
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+        nav p { margin-top: 0; font-size: 1.15em; font-weight: bold; color: #34495e; border-bottom: 3px solid #3498db; padding-bottom: 10px; display: inline-block; }
+        
+        .menu-links { 
+            list-style: none; 
+            padding: 0; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); 
+            gap: 14px; 
+            margin-top: 20px;
+        }
+        .menu-links a { 
+            display: block; 
+            color: white; 
+            text-align: center; 
+            padding: 14px 10px; 
+            border-radius: 10px; 
+            text-decoration: none; 
+            font-weight: 600; 
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+        }
+        .menu-links a:hover { 
+            transform: translateY(-4px);
+            filter: brightness(1.1);
+        }
+        
+        .sistema { 
+            margin-bottom: 50px; 
+            padding: 35px; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 35px rgba(0,0,0,0.03); 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 40px; 
+            position: relative;
+            background: white;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* PLUS: Animaciones fluidas */
+            border-left: 8px solid #cbd5e1;
+        }
+        
+        /* PLUS: Micro-interacción interactiva al pasar el mouse por la tarjeta */
+        .sistema:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+            border-left-width: 14px; /* El borde se ensancha orgánicamente */
+        }
+        
+        /* Ajuste de colores dinámicos refinados */
+        #circulatorio { border-left-color: #e74c3c; }
+        #circulatorio:hover { background: #fffbfb; }
+        #respiratorio { border-left-color: #27ae60; }
+        #respiratorio:hover { background: #fafdfa; }
+        #digestivo { border-left-color: #f39c12; }
+        #digestivo:hover { background: #fffdf9; }
+        #nervioso { border-left-color: #9b59b6; }
+        #nervioso:hover { background: #fcfbfe; }
+        #endocrino { border-left-color: #1abc9c; }
+        #endocrino:hover { background: #f9fdfd; }
+        #oseo { border-left-color: #7f8c8d; }
+        #oseo:hover { background: #fafafa; }
+        #muscular { border-left-color: #d35400; }
+        #muscular:hover { background: #fffaf7; }
+        #excretor { border-left-color: #16a085; }
+        #excretor:hover { background: #f9fdfc; }
+
+        .info-content { flex: 2; min-width: 300px; padding-bottom: 40px; }
+        
+        /* PLUS: Efecto Zoom y brillo en imágenes */
+        .visual-content { flex: 1; min-width: 300px; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+        .visual-content img { 
+            max-width: 100%; 
+            max-height: 380px;
+            object-fit: contain;
+            border-radius: 12px; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08); 
+            border: 4px solid white; 
+            transition: all 0.4s ease;
+        }
+        .sistema:hover .visual-content img {
+            transform: scale(1.03);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+        }
+        
+        h2 { color: #2c3e50; margin-top: 0; font-size: 2.4em; font-weight: 700; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px; }
+        h3 { margin-top: 25px; margin-bottom: 12px; font-size: 1.25em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        /* PLUS: Marcadores de listas personalizados por cada color de sistema */
+        #circulatorio h3, #circulatorio li::marker { color: #e74c3c; }
+        #respiratorio h3, #respiratorio li::marker { color: #27ae60; }
+        #digestivo h3, #digestivo li::marker { color: #f39c12; }
+        #nervioso h3, #nervioso li::marker { color: #9b59b6; }
+        #endocrino h3, #endocrino li::marker { color: #1abc9c; }
+        #oseo h3, #oseo li::marker { color: #7f8c8d; }
+        #muscular h3, #muscular li::marker { color: #d35400; }
+        #excretor h3, #excretor li::marker { color: #16a085; }
+
+        ul { padding-left: 22px; }
+        li { margin-bottom: 12px; padding-left: 4px; }
+        li strong { color: #2c3e50; }
+        
+        .volver-container { position: absolute; bottom: 25px; right: 35px; }
+        .volver { 
+            display: inline-block; 
+            color: white;
+            padding: 10px 22px;
+            border-radius: 30px;
+            text-decoration: none; 
+            font-weight: bold; 
+            font-size: 0.85em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .volver:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+        
+        #circulatorio .volver { background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); }
+        #respiratorio .volver { background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%); }
+        #digestivo .volver { background: linear-gradient(135deg, #f39c12 0%, #d35400 100%); }
+        #nervioso .volver { background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); }
+        #endocrino .volver { background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%); }
+        #oseo .volver { background: linear-gradient(135deg, #7f8c8d 0%, #5d6d7e 100%); }
+        #muscular .volver { background: linear-gradient(135deg, #d35400 0%, #a04000 100%); }
+        #excretor .volver { background: linear-gradient(135deg, #16a085 0%, #117a65 100%); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sistemas del Cuerpo Humano</h1>
+        <p>Explora la anatomy, funciones y componentes clave de nuestro organismo</p>
+    </header>
+
+    <nav>
+        <p>Selecciona un sistema para estudiar su contenido:</p>
+        <ul class="menu-links">
+            <li><a href="#circulatorio" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); box-shadow: 0 4px 10px rgba(231,76,60,0.25);">Circulatorio</a></li>
+            <li><a href="#respiratorio" style="background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%); box-shadow: 0 4px 10px rgba(39,174,96,0.25);">Respiratorio</a></li>
+            <li><a href="#digestivo" style="background: linear-gradient(135deg, #f39c12 0%, #d35400 100%); box-shadow: 0 4px 10px rgba(243,156,18,0.25);">Digestivo</a></li>
+            <li><a href="#nervioso" style="background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); box-shadow: 0 4px 10px rgba(155,89,182,0.25);">Nervioso</a></li>
+            <li><a href="#endocrino" style="background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%); box-shadow: 0 4px 10px rgba(26,188,156,0.25);">Endocrino</a></li>
+            <li><a href="#oseo" style="background: linear-gradient(135deg, #7f8c8d 0%, #5d6d7e 100%); box-shadow: 0 4px 10px rgba(127,140,141,0.25);">Óseo</a></li>
+            <li><a href="#muscular" style="background: linear-gradient(135deg, #d35400 0%, #a04000 100%); box-shadow: 0 4px 10px rgba(211,84,0,0.25);">Muscular</a></li>
+            <li><a href="#excretor" style="background: linear-gradient(135deg, #16a085 0%, #117a65 100%); box-shadow: 0 4px 10px rgba(22,160,133,0.25);">Excretor</a></li>
+        </ul>
+    </nav>
+
+    <div id="circulatorio" class="sistema">
+        <div class="info-content">
+            <h2>Sistema Circulatorio</h2>
+            <p>Es la infraestructura de transporte del cuerpo humano, encargada de mover gases, nutrientes, hormonas y desechos metabólicos a lo largo de miles de kilómetros de vías vasculares.</p>
+            <h3>Órganos Principales:</h3>
+            <ul>
+                <li><strong>El Corazón:</strong> Bomba muscular de cuatro cavidades que impulsa la sangre de forma continua.</li>
+                <li><strong>Arterias:</strong> Vasos gruesos y elásticos que distribuyen la sangre oxigenada desde el corazón.</li>
+                <li><strong>Venas:</strong> Conductos que retornan la sangre desoxigenada y con residuos metabólicos hacia el corazón.</li>
+                <li><strong>Capilares:</strong> Redes microscópicas donde ocurre el intercambio real de nutrientes y oxígeno con las células.</li>
+            </ul>
+            <h3>Funciones Clave:</h3>
+            <ul>
+                <li>Distribución de oxígeno ($O_2$) captado en los pulmones a todo el cuerpo.</li>
+                <li>Transporte de nutrientes absorbidos en el tracto digestivo hacia los tejidos corporales.</li>
+                <li>Regulación de la temperatura corporal mediante la vasodilatación y vasoconstricción.</li>
+            </ul>
+            <div class="volver-container">
+                <a href="#" class="volver">▲ Volver al menú</a>
+            </div>
+        </div>
+        <div class="visual-content">
+        </div>
+    </div>
+
+    <div id="respiratorio" class="sistema">
+        <div class="info-content">
+            <h2>Sistema Respiratorio</h2>
+            <p>Trabaja estrechamente con el sistema circulatorio, proveyendo un flujo constante de oxígeno al torrente sanguíneo y sirviendo como vía de evacuación para los desechos gaseosos del metabolismo.</p>
+            <h3>Órganos Principales:</h3>
+            <ul>
+                <li><strong>Fosas Nasales:</strong> Filtran, humedecen y calientan el aire inspirado.</li>
+                <li><strong>Tráquea y Bronquios:</strong> Tubos cartilaginosos que canalizan el aire de forma segura hacia el pecho.</li>
+                <li><strong>Pulmones:</strong> Estructuras esponjosas que albergan millones de pequeños sacos de aire.</li>
+                <li><strong>Alvéolos:</strong> El punto crítico del sistema donde los gases cruzan la membrana celular.</li>
+            </ul>
+            <h3>Funciones Clave:</h3>
+            <ul>
+                <li><strong>Hematosis:</strong> Intercambio de gases por difusión pasiva en los capilares alveolares.</li>
+                <li>Mantenimiento del equilibrio ácido-base del pH sanguíneo regulando los niveles de dióxido de carbono ($CO_2$).</li>
+                <li>Fonación gracias al paso controlado de aire a través de las cuerdas vocales.</li>
+            </ul>
+            <div class="volver-container">
+                <a href="#" class="volver">▲ Volver al menú</a>
+            </div>
+        </div>
+        <div class="visual-content">
+        </div>
+    </div>
+
+    <div id="digestivo" class="sistema">
+        <div class="info-content">
+            <h2>Sistema Digestivo</h2>
+            <p>Es un largo túnel de procesamiento biológico encargado de desarmar químicamente los alimentos complejos para transformarlos en combustible celular aprovechable.</p>
+            <h3>Órganos Principales:</h3>
+            <ul>
+                <li><strong>Boca y Esófago:</strong> Realizan la digestión mecánica primaria y el transporte del bolo alimenticio.</li>
+                <li><strong>Estómago:</strong> Saco muscular que mezcla los alimentos con potentes ácidos gástricos.</li>
+                <li><strong>Intestino Delgado:</strong> Tramo principal de digestión química y absorción activa de nutrientes.</li>
+                <li><strong>Intestino Grueso:</strong> Reabsorbe agua de los desechos y compacta la materia fecal para su eliminación.</li>
+                <li><strong>Hígado y Páncreas:</strong> Glándulas accesorias que segregan bilis y enzimas digestivas esenciales.</li>
+            </ul>
+            <h3>Funciones Clave:</h3>
+            <ul>
+                <li>Descomposición de macromoléculas (proteínas, lípidos, carbohidratos) en monómeros absorbibles.</li>
+                <li>Absorción celular a través de las vellosidades intestinales directamente al flujo sanguíneo.</li>
+                <li>Excreción de componentes no digeribles y toxinas procesadas.</li>
+            </ul>
+            <div class="volver-container">
+                <a href="#" class="volver">▲ Volver al menú</a>
+            </div>
+        </div>
+        <div class="visual-content">
+        </div>
+    </div>
+
+    <div id="nervioso" class="sistema">
+        <div class="info-content">
+            <h2>Sistema Nervioso</h2>
+            <p>Actúa como la red de comando central y telecomunicaciones de nuestro organismo. Procesa datos sensoriales a alta velocidad y coordina respuestas inmediatas automáticas o voluntarias.</p>
+            <h3>Órganos Principales:</h3>
+            <ul>
+                <li><strong>Cerebro:</strong> Centro de procesamiento cognitivo superior, memoria y control voluntario.</li>
+                <li><strong>Médula Espinal:</strong> Autopista de señales que conecta el cerebro con las extremidades y gestiona los reflejos rápidos.</li>
+                <li><strong>Nervios Periféricos:</strong> Cables biológicos distribuidos por todo el cuerpo que transmiten impulsos eléctricos.</li>
+            </ul>
+            <h3>Funciones Clave:</h3>
+            <ul>
+                <li>Percepción e interpretación de estímulos externos (visuales, táctiles, térmicos) e internos.</li>
+                <li>Coordinación motora voluntaria e involuntaria (como el latido del corazón o los movimientos intestinales).</li>
+                <li>Soporte físico para funciones cognitivas abstractas como el pensamiento, las emociones y el aprendizaje.</li>
+            </ul>
+            <div class="volver-container">
+                <a href="#" class="volver">▲ Volver al menú</a>
+            </div>
+        </div>
+        <div class="visual-content">
+        </div>
+    </div>
+
+    <div id="endocrino" class="sistema">
+        <div class="info-content">
+            <h2>Sistema Endocrino</h2>
+            <p>Es el sistema de regulación química del cuerpo. Utiliza mensajeros moleculares llamados hormonas para controlar procesos metabólicos de forma más lenta pero duradera que el sistema nervioso.</p>
+            <h3>Órganos Principales:</h3>
+            <ul>
+                <li><strong>Hipotálamo e Hipófisis:</strong> Glándulas maestras en el cerebro que dirigen la producción hormonal del cuerpo.</li>
+                <li><strong>Glándula Tiroides:</strong> Ubicada en el cuello, regula la velocidad del metabolismo y la energía disponible.</li>
+                <li><strong>Glándulas Suprarrenales:</strong> Producen hormonas de respuesta al estrés como el cortisol y la adrenalina.</li>
+                <li><strong>Páncreas (Endocrino):</strong> Secreta insulina y glucagón para mantener equilibrados los niveles de glucosa.</li>
+            </ul>
+            <h3>Funciones Clave:</h3>
+            <ul>
+                <li>Regulación del crecimiento celular, desarrollo corporal y maduración reproductiva.</li>
+                <li>Control y mantenimiento de la homeostasis química interna (electrólitos, agua y nutrientes).</li>
+                <li>Coordinación de respuestas corporales ante situaciones de peligro o alerta prolongada.</li>
+            </ul>
+            <div class="volver-container">
+                <a href="#" class="volver">▲ Volver al menú</a>
+            </div>
+        </div>
+        <div class="visual-content">
+        </div>
+    </div>
+
+    <div id="oseo" class="sistema">
+        <div class="info-content">
+            <h2>Sistema Óseo</h2>
+            <p>Constituye el armazón rígido e interno de nuestro cuerpo, sirviendo como escudo para los componentes vitales blandos y actuando como la palanca estructural del movimiento.</p>
+            <h3>Órganos Principales:</h3>
+            <ul>
+                <li><strong>Huesos Largos y Cortos:</strong> Piezas mineralizadas (como el fémur o las VERTEBRAS) que dan soporte estático.</li>
+                <li><strong>Cartílagos:</strong> Tejidos elásticos que amortiguan los impactos en las zonas de fricción ósea.</li>
+                <li><strong>Articulaciones:</strong> Puntos de unión móviles o fijos entre los elementos del esqueleto.</li>
+                <li><strong>Médula Ósea:</strong> Tejido interno especializado donde nacen de manera constante las células sanguíneas.</li>
+            </ul>
+            <h3>Funciones Clave:</h3>
+            <ul>
+                <li>Soporte estructural del cuerpo frente a la gravedad y protección de órganos internos blandos.</li>
+                <li><strong>Hematopoyesis:</strong> Producción activa de glóbulos rojos, blancos y plaquetas en el interior óseo.</li>
+                <li>Almacén metabólico de minerales esenciales, principalmente calcio y fósforo.</li>
+            </ul>
+            <div class="volver-container">
+                <a href="#" class="volver">▲ Volver al menú</a>
+            </div>
+        </div>
+        <div class="visual-content">
+        </div>
+    </div>
+
+    <div id="muscular" class="sistema">
+        <div class="info-content">
+            <h2>Sistema Muscular</h2>
+            <p>Es el motor dinámico del organismo. Formado por tejidos capaces de contraerse y relajarse de manera coordinada, permite tanto el desplazamiento en el espacio como los movimientos internos autónomos.</p>
+            <h3>Órganos Principales:</h3>
+            <ul>
+                <li><strong>Músculos Esqueléticos:</strong> Tejidos de control voluntario anclados a los huesos para producir movimiento.</li>
+                <li><strong>Músculo Liso:</strong> Fibras involuntarias presentes en las paredes de órganos huecos como el estómago.</li>
+                <li><strong>Músculo Cardíaco (Miocardio):</strong> Red muscular única del corazón dotada de contracción autónoma.</li>
+                <li><strong>Tendones:</strong> Cuerdas densas de colágeno que fijan con precisión los músculos a las estructuras óseas.</li>
+            </ul>
+            <h3>Funciones Clave:</h3>
+            <ul>
+                <li>Locomoción voluntaria del cuerpo y control de posturas estables o de equilibrio.</li>
+                <li>Producción de calor corporal indirecto como subproducto de la actividad metabólica muscular.</li>
+                <li>Movilización de fluidos internos, alimentos y sustancias a través de conductos orgánicos.</li>
+            </ul>
+            <div class="volver-container">
+                <a href="#" class="volver">▲ Volver al menú</a>
+            </div>
+        </div>
+        <div class="visual-content">
+        </div>
+    </div>
+
+    <div id="excretor" class="sistema">
+        <div class="info-content">
+            <h2>Sistema Excretor</h2>
+            <p>Funciona como la planta de filtración y purificación de líquidos del cuerpo humano, extrayendo toxinas solubles de la sangre y manteniendo balances hídricos idóneos.</p>
+            <h3>Órganos Principales:</h3>
+            <ul>
+                <li><strong>Riñones:</strong> Órganos gemelos de filtrado complejo que procesan el plasma para formar la orina.</li>
+                <li><strong>Uréteres:</strong> Conductos delgados que transportan el desecho líquido desde los riñones.</li>
+                <li><strong>Vejiga Urinaria:</strong> Saco elástico de almacenamiento temporal para la orina acumulada.</li>
+                <li><strong>Uretra:</strong> Canal terminal encargado de evacuar el líquido fuera del organismo.</li>
+            </ul>
+            <h3>Funciones Clave:</h3>
+            <ul>
+                <li>Filtración constante de la sangre eliminando residuos nitrogenados tóxicos como la urea.</li>
+                <li>Regulación precisa de la osmorregulación (equilibrio de agua
+  </ul>
+            <div class="volver-container">
+                <a href="#" class="volver">▲ Volver al menú</a>
+            </div>
+        </div>
+        <div class="visual-content">
+        </div>
+    </div>
